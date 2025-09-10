@@ -9,7 +9,7 @@
     "experiments": {
       "tsconfigPaths": true
     },
-    "plugins": [],
+    "plugins": ["expo-notifications"],
     "orientation": "portrait",
     "icon": "./assets/logotodo.png",
     "userInterfaceStyle": "light",
@@ -18,9 +18,7 @@
       "resizeMode": "contain",
       "backgroundColor": "#3b82f6"
     },
-    "assetBundlePatterns": [
-      "**/*"
-    ],
+    "assetBundlePatterns": ["**/*"],
     "ios": {
       "supportsTablet": true
     },
@@ -29,7 +27,16 @@
         "foregroundImage": "./assets/logotodo.png",
         "backgroundColor": "#3b82f6"
       },
-      "package": "com.anonymous.todoapp"
+      "package": "com.anonymous.todoapp",
+      "googleServicesFile": "./google-services.json"
+    },
+    "androidStatusBar": {
+      "backgroundColor": "#3b82f6"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "3ac78f56-6f25-4af6-92a2-935b3553761a"
+      }
     }
   }
 }

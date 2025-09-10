@@ -15,29 +15,27 @@ import {
   onAuthStateChanged,
 } from 'firebase/auth';
 import { Ionicons } from '@expo/vector-icons';
-import { useRef } from "react";
-import type { TextInput as RNTextInput } from "react-native";
-
+import { useRef } from 'react';
+import type { TextInput as RNTextInput } from 'react-native';
 
 const LoginScreen = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isLogin, setIsLogin] = useState(true);
   const [loading, setLoading] = useState(false);
-  
-const inputRef = useRef<RNTextInput>(null);
 
-const [showPassword, setShowPassword] = useState(false);
+  const inputRef = useRef<RNTextInput>(null);
 
-const toggleShow = () => {
-  setShowPassword((v) => !v);
-  const pos = password.length;
-  // Let React commit first, then adjust cursor:
-  requestAnimationFrame(() => {
-    inputRef.current?.setNativeProps?.({ selection: { start: pos, end: pos } });
-  });
-};
+  const [showPassword, setShowPassword] = useState(false);
 
+  const toggleShow = () => {
+    setShowPassword((v) => !v);
+    const pos = password.length;
+    // Let React commit first, then adjust cursor:
+    requestAnimationFrame(() => {
+      inputRef.current?.setNativeProps?.({ selection: { start: pos, end: pos } });
+    });
+  };
 
   const canSubmit = useMemo(() => {
     const e = email.trim();
@@ -115,8 +113,10 @@ const toggleShow = () => {
         <Text className="mb-3 text-base">Email</Text>
 
         <TextInput
-          className="mb-6 rounded-lg border border-gray-300 bg-white p-4"
+          style={{ opacity: 0.5 }}
+          className="mb-6 rounded-lg border border-gray-300 bg-white p-4 text-black shadow-md"
           placeholder="example@mail.com"
+          placeholderTextColor={'#0000ff'}
           value={email}
           onChangeText={setEmail}
           keyboardType="email-address"
@@ -126,22 +126,24 @@ const toggleShow = () => {
         />
 
         <Text className="mb-3 text-base">Password</Text>
-<View className="mb-4 flex-row items-center rounded-lg border border-gray-300 bg-white">
-  <TextInput
-    ref={inputRef}
-    className="flex-1 p-4"
-    placeholder="min 6 chars"
-    value={password}
-    onChangeText={setPassword}
-    secureTextEntry={!showPassword}
-    autoCapitalize="none"
-    autoCorrect={false}
-  />
-  <TouchableOpacity onPress={toggleShow} className="px-3">
-    <Ionicons name={showPassword ? "eye-off" : "eye"} size={22} color="#767E8C" />
-  </TouchableOpacity>
-</View>
-</View>
+        <View className="mb-4 flex-row items-center rounded-lg border border-gray-300 bg-white shadow-md">
+          <TextInput
+            style={{ opacity: 0.5 }}
+            ref={inputRef}
+            className="flex-1 p-4 text-black"
+            placeholder="min 6 chars"
+            placeholderTextColor={'#0000ff'}
+            value={password}
+            onChangeText={setPassword}
+            secureTextEntry={!showPassword}
+            autoCapitalize="none"
+            autoCorrect={false}
+          />
+          <TouchableOpacity onPress={toggleShow} className="px-3">
+            <Ionicons name={showPassword ? 'eye-off' : 'eye'} size={22} color="#767E8C" />
+          </TouchableOpacity>
+        </View>
+      </View>
 
       {/* Bottom buttons */}
       <View className="mt-auto">

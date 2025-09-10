@@ -184,8 +184,10 @@ const TodoApp = () => {
 
       <View className="mb-14 flex-row">
         <TextInput
-          className="mr-2 flex-1 rounded-lg border border-gray-300 bg-white p-4"
+          className="mr-2 flex-1 rounded-lg border shadow-md border-gray-300 bg-white p-4"
+          style={{ opacity: 0.5 }}
           placeholder="Add a task"
+          placeholderTextColor={'#0000ff'}
           value={task}
           onChangeText={setTask}
           onSubmitEditing={addTask}
@@ -215,7 +217,7 @@ const TodoApp = () => {
             const isEditing = editingId === item.id;
 
             return (
-              <View className="mb-6 rounded-lg bg-white p-3 shadow">
+              <View className="mb-6 rounded-lg bg-white p-3 shadow border border-blue-500">
                 {/* Row: text (or editor) + actions */}
                 <View className="flex-row items-center">
                   {/* Left: text or input */}
